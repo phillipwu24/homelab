@@ -27,6 +27,7 @@ A home lab that simulates the IT environment of a small company (**Contoso Lab**
 | 04 | [Networking (Packet Tracer)](04-networking-packet-tracer/) | Subnetting, VLANs, routing, DHCP, troubleshooting | 🟡 Weekly |
 | 05 | [Microsoft 365](05-microsoft-365/) | Licensing, Exchange, Teams, SharePoint, Intune | ⚪ Planned |
 | 06 | [Azure capstone](06-azure-capstone/) | VNet, VMs, RBAC, backups, monitoring and alerts | ⚪ Planned |
+| 07 | [Entra ID identity & access](07-entra-id-identity-access/) | Users, groups, Entra roles vs RBAC, least privilege, MFA, user lifecycle | ✅ Done |
 
 - 🛠️ [Scripts](scripts/): PowerShell automation
 - 🧾 [Troubleshooting log](troubleshooting.md): problems I hit and how I fixed them
