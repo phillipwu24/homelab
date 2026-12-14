@@ -15,6 +15,10 @@ Manage identity and access for a small simulated organization in Microsoft Entra
 - [x] Created fictional users with **Job title** and **Department** filled in
 - [x] Created a **security group with assigned membership** (`SG-Sales`) and added users
 
+![Security groups in Entra ID](screenshots/Entra_Groups.png)
+
+![SG-Sales group with assigned members](screenshots/Entra_Groups_Sales_Members.png)
+
 **Concepts**
 | | |
 |---|---|
@@ -37,6 +41,8 @@ Azure has two separate role systems:
 | Gave `mlee` **Helpdesk Administrator**, signed in as `mlee` | Can reset a standard user's password; can't create users or change roles | ✅ |
 | Gave a user **Reader** on one resource group only | Can view it; can't create anything in it | ✅ |
 | Assigned an RBAC role to a **group** instead of a user | Members inherit the role | ✅ |
+
+![Reader role assigned at resource-group scope](screenshots/Entra_RBAC.png)
 
 **Least privilege:** the narrowest role, at the smallest scope, that still lets someone do their job. Avoid Global Administrator and subscription-wide Owner for day-to-day work, and assign roles to groups so access scales.
 
@@ -67,9 +73,10 @@ Also reviewed **Authentication methods → Policies**, which controls which meth
 5. **Delete the user:** deleted users stay restorable for 30 days. I restored a deleted user from **Deleted users** and confirmed the account came back
 6. **Checked the audit logs** for a record of every change
 
-## Screenshots
-<!-- Suggested: SG-Sales members, Helpdesk Administrator assignment, mlee blocked from creating a user, Reader assignment on the resource group (IAM), security defaults setting, Deleted users → restore, audit log entries.
-Blur tenant IDs, subscription IDs, domain names and email addresses before uploading. -->
+![Audit log entries showing the user deletion](screenshots/Entra_AuditLogs_UserDeletion.png)
 
 ## What I learned
-<!-- 2–4 bullets in your own words, e.g. why Entra roles and RBAC are separate, why blocking sign-in comes before deleting -->
+- **Entra roles and Azure RBAC are separate systems.** Entra roles control identity (users, groups, passwords), while RBAC controls resources (VMs, storage, resource groups). A user can be an admin in one and have no access in the other.
+- **Least privilege takes deliberate choices.** Helpdesk Administrator was enough for password resets, and Reader at resource-group scope gave view-only access without exposing the rest of the subscription. Assigning roles to groups instead of individuals makes access easier to manage as people join and leave.
+- **Offboarding order matters.** Blocking sign-in stops new access immediately, but existing sessions stay active until they're revoked. Deleting first would skip that step and lose the chance to clean up access properly.
+- **Deleted doesn't mean gone.** Deleted users can be restored for 30 days, and every change shows up in the audit logs. Both matter when someone is removed by mistake or a change needs to be traced.
